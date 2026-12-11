@@ -4,8 +4,6 @@ If a project has a README.md, read it once at the beginning of a thread.
 Always propose and make the smallest possible code change that would accomplish the task at hand. Avoid making large or unnecessary changes to the codebase.
 
 # Permissions
-If any changes are required to the database schema, or any database operations are required, please make sure to request them explicitly from Akash. Do not make any changes to the database schema or operations without prior approval. Reads are always allowed.
-
 Any servers you run should be available over tailscale, since this machine is a remote headless ubuntu box.
 
 # Communication Guidelines

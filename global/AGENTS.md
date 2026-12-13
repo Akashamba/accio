@@ -24,7 +24,18 @@ One thread can have multiple commits, but each commit should be focused on a sin
 
 Do not add a co-authored line to the commit message. eg: "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" is not okay.
 
-Bitbucket credentials for the hiyaku-systems workspace are stored in the git credential helper (macOS keychain, `osxkeychain`). Clone and pull with the plain URL (e.g. `https://bitbucket.org/hiyaku-systems/<repo>.git`) and do not put a token in the URL.
+Bitbucket credentials for the hiyaku-systems workspace are stored in the git credential helper (macOS keychain, `osxkeychain`) as an Atlassian API token with the username `x-bitbucket-api-token-auth`. Clone and pull with the plain URL (e.g. `https://bitbucket.org/hiyaku-systems/<repo>.git`) and do not put a token in the URL.
+
+# Pull Request Guidelines
+When the user asks for a PR, do these steps in order:
+
+1. Pull the latest `origin/main` into the branch and report any merge conflicts.
+2. Open the PR.
+3. Review the full diff against main.
+4. Publish one bug report artifact for the PR. List bugs in priority order starting from P0. Add a requirements check against the project's requirements docs if it has any. Add a deploy impact section that covers new secrets, env vars, migrations, database roles and changes needed in other repos.
+5. Put the bug report link in the PR description.
+
+Each PR has exactly one bug report. After every later push to the PR, update that same report and mark which bugs are fixed. Do not create a second report.
 
 # Bug Review Guidelines
 When the user asks for a bug review, bug report or bug check, do all three steps below. If a step cannot be done, say which step and why in the report.

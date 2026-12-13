@@ -27,8 +27,10 @@ Do not add a co-authored line to the commit message. eg: "Co-Authored-By: Claude
 Bitbucket credentials for the hiyaku-systems workspace are stored in the git credential helper (macOS keychain, `osxkeychain`). Clone and pull with the plain URL (e.g. `https://bitbucket.org/hiyaku-systems/<repo>.git`) and do not put a token in the URL.
 
 # Bug Review Guidelines
-A bug review means all of the following:
+When the user asks for a bug review, bug report or bug check, do all three steps below. If a step cannot be done, say which step and why in the report.
 
-- Code review: run subagents to check that every flow is implemented correctly.
-- Live run with Playwright: check every flow in a browser.
-- Publish one artifact with bugs sorted P0 to P3. Each bug has the failure case.
+1. Code review. List every flow in the feature, using the project's requirements or flow docs if it has any. Run subagents in parallel, each assigned a group of flows, to check in the code that every flow is implemented correctly from start to finish. Verify every P0 and P1 finding in the code yourself before reporting it.
+2. Live run. Run every flow in a browser with Playwright against the running app. First confirm the running services were built from the current code. Record which flows passed, which failed, and which could not be run and why.
+3. Report. Publish exactly one artifact with bugs sorted by priority, P0 first and P3 last. For each bug give the failure case (the steps or inputs and what goes wrong), file:line evidence, and whether it was seen in the browser or found only in the code. A later bug review of the same feature updates this artifact instead of creating a new one.
+
+Priorities: P0 loses data or money, exposes private data, or fully breaks a core flow. P1 breaks a core flow for some users or cases. P2 is wrong behavior outside a core flow. P3 is cosmetic or wording.

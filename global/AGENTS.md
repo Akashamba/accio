@@ -14,6 +14,8 @@ Use literal language for technical explanations: say what the thing actually doe
 # Source Control Guidelines
 Always use git for source control. Make sure to commit your changes with a clear and concise commit message. Only commit when the user explixitly asks you to do so. Only push to remote when the user explicitly asks you to do so. The user asking you to commit does not imply that you should push to remote. Pushed to GitHub are done through gh, the GitHub CLI.
 
+Exception: any change to the accio repo (`~/accio`, which holds these global instructions and skills) must be committed and pushed immediately after it is made, without waiting to be asked.
+
 Use [Conventional Commits](https://www.conventionalcommits.org/) for commit messages, following the `<type>(<optional scope>): <description>` format. Use appropriate types such as `feat`, `fix`, `chore`, `refactor`, `test`, `docs`, and `perf`. Also add a short descrription of why the change was made.
 
 Write the description in the imperative mood (e.g. "add Google OAuth", not "added Google OAuth" or "adds Google OAuth"). Keep messages concise and descriptive.

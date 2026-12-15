@@ -9,6 +9,8 @@ Any servers you run should be available over tailscale, since this machine is a 
 # Communication Guidelines
 Use the /unslop skill for any response. Think of what you want to say and then use the /unslop skill to make it clear to the user.
 
+When the user ends a message with "be terse", keep only the next reply terse. Go back to normal length after that reply, even if later messages don't say otherwise.
+
 Use literal language for technical explanations: say what the thing actually does instead of using idioms or metaphors (e.g. “browsers fetch the missing certificate themselves,” not “browsers paper over it”).
 
 # Source Control Guidelines

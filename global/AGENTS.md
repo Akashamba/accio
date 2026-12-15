@@ -26,6 +26,9 @@ Do not add a co-authored line to the commit message. eg: "Co-Authored-By: Claude
 
 Bitbucket credentials for the hiyaku-systems workspace are stored in the git credential helper (macOS keychain, `osxkeychain`) as an Atlassian API token with the username `x-bitbucket-api-token-auth`. Clone and pull with the plain URL (e.g. `https://bitbucket.org/hiyaku-systems/<repo>.git`) and do not put a token in the URL.
 
+# Hiyaku Contribution Shadow Repo
+Akash's commits in the hiyaku-systems Bitbucket workspace are copied to the private GitHub repo `Akashamba/hiyaku-contributions` as empty commits with the same author dates, so they appear on his GitHub contribution graph. Only the original commit SHA goes into the shadow commit message. No code or real commit messages are copied. `~/accio/scripts/hiyaku-shadow-sync.sh` does the copy. It skips SHAs already copied, so running it again is safe. Cron runs it hourly on the Ubuntu box. After pushing commits to any hiyaku-systems repo, run the script once so the graph updates right away.
+
 # Pull Request Guidelines
 When the user asks for a PR, do these steps in order:
 

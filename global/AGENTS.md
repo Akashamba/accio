@@ -45,13 +45,26 @@ Each PR has exactly one bug report. After every later push to the PR, update tha
 # FlySBS Merge Guidelines
 In any FlySBS project (`fly_sbs_web`, `flysbs-cms`, `flysbs-infra` and any other FlySBS repo), when the user says "merge", do these steps in order:
 
-1. Run a bug check on the branch as it is, without rebasing first. Use Haiku subagents and fix every P0 and P1 they find. Repeat until a bug check finds no P0 or P1.
+1. Start an Opus subagent to run the bug check loop below on the branch as it is, without rebasing first.
 2. Fetch the latest `origin/main` and rebase the branch onto it. If the rebase has conflicts, stop and report them to the user.
-3. Run the same bug check loop on the rebased code, covering the full diff against main and how it interacts with the newly pulled commits.
+3. Start a new Opus subagent to run the bug check loop on the rebased code. Give it the previous subagent's summary. It covers the full diff against main and how it interacts with the newly pulled commits.
 4. Fetch `origin/main` again. If it has new commits, go back to step 2.
 5. If there are no P0s or P1s and no new commits, push the branch, open a new pull request and merge it immediately. If the pull request has conflicts, do not merge. Report them to the user.
 
-The merged code must be rebased onto the latest `origin/main`, and the last Haiku bug check on that exact code must have found no P0 or P1.
+The agent the user chats with does the git and pull request steps itself and leaves all bug checking and fixing to the Opus subagents, so its context stays small. If an Opus subagent reports a P0 or P1 it could not fix, or a fix that needs a product decision, stop and ask the user instead of merging.
+
+Bug check loop, run by the Opus subagent. Its brief must include these steps and say that it may start Haiku subagents:
+
+1. Start Haiku subagents to review the code for bugs.
+2. Verify each P0 and P1 they report in the code and drop false alarms.
+3. Fix the real P0s and P1s and commit the fixes.
+4. Repeat from step 1 until a Haiku check finds no real P0 or P1.
+5. Run the flows once in a browser with Playwright. If this finds a P0 or P1, fix it and go back to step 1.
+6. Return a short summary: what was fixed, remaining P2s and P3s, the commit that passed, any flows that could not be run and why, and anything unresolved.
+
+These merge checks do not publish a report. This loop replaces the Bug Review Guidelines steps during a merge, but the priority definitions there still apply.
+
+The merged code must be rebased onto the latest `origin/main`, and the last Haiku bug check on that exact code must have found no real P0 or P1.
 
 Saying "merge" counts as permission to commit the fixes and push the branch.
 

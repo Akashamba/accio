@@ -42,6 +42,17 @@ When the user asks for a PR, do these steps in order:
 
 Each PR has exactly one bug report. After every later push to the PR, update that same report and mark which bugs are fixed. Do not create a second report.
 
+# FlySBS Merge Guidelines
+In any FlySBS project (`fly_sbs_web`, `flysbs-cms`, `flysbs-infra` and any other FlySBS repo), when the user says "merge", do these steps in order:
+
+1. Pull the latest `origin/main`.
+2. Rebase the branch onto it.
+3. Run a bug check with Haiku subagents and fix every P0 and P1 it finds. Repeat until a bug check finds no P0 or P1.
+4. Open a new pull request.
+5. Merge the pull request if it has no conflicts. If it has conflicts, do not merge. Report them to the user.
+
+Saying "merge" counts as permission to commit the fixes and push the branch.
+
 # Bug Review Guidelines
 When the user asks for a bug review, bug report or bug check, do all three steps below. If a step cannot be done, say which step and why in the report.
 

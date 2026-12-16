@@ -45,11 +45,13 @@ Each PR has exactly one bug report. After every later push to the PR, update tha
 # FlySBS Merge Guidelines
 In any FlySBS project (`fly_sbs_web`, `flysbs-cms`, `flysbs-infra` and any other FlySBS repo), when the user says "merge", do these steps in order:
 
-1. Pull the latest `origin/main`.
-2. Rebase the branch onto it.
-3. Run a bug check with Haiku subagents and fix every P0 and P1 it finds. Repeat until a bug check finds no P0 or P1.
-4. Open a new pull request.
-5. Merge the pull request if it has no conflicts. If it has conflicts, do not merge. Report them to the user.
+1. Run a bug check on the branch as it is, without rebasing first. Use Haiku subagents and fix every P0 and P1 they find. Repeat until a bug check finds no P0 or P1.
+2. Fetch the latest `origin/main` and rebase the branch onto it. If the rebase has conflicts, stop and report them to the user.
+3. Run the same bug check loop on the rebased code, covering the full diff against main and how it interacts with the newly pulled commits.
+4. Fetch `origin/main` again. If it has new commits, go back to step 2.
+5. If there are no P0s or P1s and no new commits, push the branch, open a new pull request and merge it immediately. If the pull request has conflicts, do not merge. Report them to the user.
+
+The merged code must be rebased onto the latest `origin/main`, and the last Haiku bug check on that exact code must have found no P0 or P1.
 
 Saying "merge" counts as permission to commit the fixes and push the branch.
 

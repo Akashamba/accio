@@ -6,6 +6,8 @@ Always propose and make the smallest possible code change that would accomplish 
 # Permissions
 Any servers you run should be available over tailscale, since this machine is a remote headless ubuntu box.
 
+Start any server meant for browser testing in a named detached tmux session: `tmux new -d -s <name> '<cmd>'`, bound to 0.0.0.0, and give the tailscale URL. tmux is at `~/.local/bin/tmux`. Never start one with Bash `run_in_background`, a Codex `exec_command` session or a Monitor, because those are killed when the task or thread ends or hits its time limit. Before starting, check the port with `lsof` and stop any old session with `tmux kill-session -t <name>`. Put the same instruction in any subagent brief that needs a running server.
+
 # Communication Guidelines
 Use the /unslop skill for any response. Think of what you want to say and then use the /unslop skill to make it clear to the user.
 

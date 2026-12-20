@@ -6,7 +6,7 @@ description: Write code, then loop GPT Sol (low effort) bug reviews and fixes un
 Run this loop after you write or change code for the task.
 
 1. **Write the code.** Finish the change the user asked for.
-2. **Ask Sol for a bug review.** Start a new `delegate_task` child on provider `codex`, model `gpt-6.2-sol`, with `target.options` `reasoningEffort: "low"`. Call `orchestrator_capabilities` once first if this thread has not called it. If that model is gone, use the newest `gpt-*-sol` model listed and tell the user. Never fall back to a Claude subagent.
+2. **Ask Sol for a bug review.** Start a new `delegate_task` child on provider `codex`, model `gpt-6.2-sol`, with `target.options` `reasoningEffort: "low"`. Call `orchestrator_capabilities` once first if this thread has not called it. If that model is gone, use the newest `gpt-*-sol` model listed and tell the user. If Sol's usage limits are used up, run the review in a Haiku subagent instead (native `Agent` with `model: "haiku"`, same brief) and tell the user. Never fall back to any other Claude model.
 
    The brief must say:
    - what the change is meant to do, which files changed, and the base commit to diff against

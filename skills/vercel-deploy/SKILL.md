@@ -1,6 +1,6 @@
 ---
 name: vercel-deploy
-description: Deploy apps to Vercel with the Vercel CLI. Use when the user asks to deploy, ship or host something on Vercel, wants a preview URL, wants to promote or roll back a Vercel deployment, or wants to set a Vercel project's environment variables.
+description: Deploy apps to Vercel with the Vercel CLI, or connect a repo so pushes deploy it. Use when the user asks to deploy, ship or host something on Vercel, wants a preview URL, wants pushes to a repo to deploy to Vercel, wants to promote or roll back a Vercel deployment, or wants to set a Vercel project's environment variables.
 ---
 
 Deploy with the Vercel CLI (`vercel`). Make a preview deployment unless the user asks for production.
@@ -23,6 +23,14 @@ Deploy with the Vercel CLI (`vercel`). Make a preview deployment unless the user
 4. **Check that the page loads.** Run `vercel curl / --deployment <url> --yes -- --silent --output /dev/null --write-out '%{http_code}'`. Vercel Authentication protects preview URLs and each deployment's own URL, so plain `curl` gets a 302 to the Vercel login page. `vercel curl` sends the project's Protection Bypass for Automation secret instead. The first `vercel curl` on a project creates that secret, and it stays on the project until someone revokes it. Tell the user when this happens. `vercel curl` passes options it doesn't know to curl, so don't add `--no-color`. If a request right after a deploy returns 404, wait a few seconds and try again.
 
 5. **Report.** Give the user the deployment URL, whether it is a preview or production, and `.deployment.inspectorUrl`. The user can open a preview URL in a browser that is logged in to Vercel. Production domains are public.
+
+Deploy on push. Set this up only for a repo the user names, never for every repo.
+
+1. **Check the repo.** `git remote get-url origin` must point to the repo on GitHub. If the code isn't on GitHub yet, ask the user before creating a repo.
+2. **Link the project.** Follow step 2 above. If `vercel project inspect` already shows the repo next to Git Repository, the repo already deploys on push.
+3. **Connect.** Run `vercel git connect --yes`, which connects the linked project to the `origin` remote. If Vercel can't access the repo, ask the user to give the Vercel GitHub app access to it at https://github.com/settings/installations, then run the command again.
+4. **Push.** From then on, each push to the production branch deploys to production, and pushes to other branches make preview deployments. `vercel project inspect` shows the production branch. Push only when the user asks, as the git rules say.
+5. **Find the deployment.** Run `vercel list <project> --meta githubCommitSha=$(git rev-parse HEAD) --json` and read `.deployments[0].url` and `.deployments[0].state`. If the list is empty, Vercel hasn't started the build yet, so wait a few seconds and run it again. Run `vercel inspect <url> --wait` to wait for `READY`, then check and report the deployment as in steps 4 and 5 above.
 
 Other tasks:
 

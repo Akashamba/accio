@@ -51,9 +51,20 @@ In any FlySBS project (`fly_sbs_web`, `flysbs-cms`, `flysbs-infra` and any other
 2. Fetch the latest `origin/main` and rebase the branch onto it. If the rebase has conflicts, stop and report them to the user.
 3. Start a new Opus subagent to run the bug check loop on the rebased code. Give it the previous subagent's summary. It covers the full diff against main and how it interacts with the newly pulled commits.
 4. Fetch `origin/main` again. If it has new commits, go back to step 2.
-5. If there are no P0s or P1s and no new commits, push the branch, open a new pull request and merge it immediately. If the pull request has conflicts, do not merge. Report them to the user.
+5. If the change is owner work, run the owner check below and wait for the user's reply. Then fetch `origin/main` again. If it has new commits, go back to step 2, and repeat the owner check only if the code that holds the business rules changed since the user's reply.
+6. If there are no P0s or P1s and no new commits, push the branch, open a new pull request and merge it immediately. If the pull request has conflicts, do not merge. Report them to the user.
 
 The agent the user chats with does the git and pull request steps itself and leaves all bug checking and fixing to the Opus subagents, so its context stays small. If an Opus subagent reports a P0 or P1 it could not fix, or a fix that needs a product decision, stop and ask the user instead of merging.
+
+Owner work is any change to how money, flight hours, bookings or permissions behave, or to anything the user will explain to a client. Other changes, such as styling, wording, docs and tooling, skip the owner check. If you are not sure, treat the change as owner work.
+
+Owner check, done by the user. Send the user one message with these three items, then stop and wait:
+
+1. The URL of the app running the exact code to be merged, and a worked example with real numbers to run in it. Use the user's own example if there is one. Otherwise ask the user for one, and do not invent it.
+2. Links to the main file that holds the business rules and to its tests, three files at most.
+3. A request for three sentences, in the user's own words, on what changed and how it could be wrong. Do not draft or suggest them. If a sentence does not match the code, say so before merging. Put the user's sentences unchanged in the pull request description.
+
+"Merge", "merge when it passes" and "merge all" do not count as the owner check. Skip it only if the user says to skip the owner check for that merge.
 
 Bug check loop, run by the Opus subagent. Its brief must include these steps and say that it may start Haiku subagents:
 
